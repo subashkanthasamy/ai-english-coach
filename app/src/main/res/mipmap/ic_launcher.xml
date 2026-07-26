@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy fallback for API 24-25, which cannot inflate <adaptive-icon>. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#4C4BC4"
+        android:pathData="M12,0h84a12,12 0,0 1,12 12v84a12,12 0,0 1,-12 12h-84a12,12 0,0 1,-12 -12v-84a12,12 0,0 1,12 -12z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,32h40a10,10 0,0 1,10 10v22a10,10 0,0 1,-10 10h-19l-13,11v-11h-8a10,10 0,0 1,-10 -10v-22a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="#4C4BC4"
+        android:pathData="M44,60h5v8h-5z" />
+    <path
+        android:fillColor="#4C4BC4"
+        android:pathData="M53,52h5v16h-5z" />
+    <path
+        android:fillColor="#4C4BC4"
+        android:pathData="M62,44h5v24h-5z" />
+</vector>

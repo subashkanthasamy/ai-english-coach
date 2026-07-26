@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Compose owns all app theming (presentation/theme). This XML theme only needs to
+      give the window a sane background before the first frame, so it deliberately
+      parents off the platform theme rather than pulling in the Material XML library.
+    -->
+    <style name="Theme.AIEnglishCoach" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
