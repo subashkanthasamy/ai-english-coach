@@ -45,6 +45,11 @@ object NetworkModule {
 
     @Provides
     @Singleton
+    @OpenAiBaseUrl
+    fun provideBaseUrl(): String = BuildConfig.OPENAI_BASE_URL
+
+    @Provides
+    @Singleton
     fun provideHttpClient(
         json: Json,
         @OpenAiApiKey apiKey: String

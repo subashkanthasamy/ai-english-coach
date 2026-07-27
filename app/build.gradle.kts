@@ -18,6 +18,10 @@ val localProperties = Properties().apply {
 val openAiApiKey: String = localProperties.getProperty("OPENAI_API_KEY").orEmpty().trim()
 val openAiModel: String = localProperties.getProperty("OPENAI_MODEL").orEmpty().trim()
     .ifEmpty { "gpt-4o-mini" }
+// Any OpenAI-compatible /v1 endpoint works here — e.g. a local Ollama server
+// (http://host:11434/v1). Defaults to the real OpenAI API.
+val openAiBaseUrl: String = localProperties.getProperty("OPENAI_BASE_URL").orEmpty().trim()
+    .ifEmpty { "https://api.openai.com/v1" }
 
 android {
     namespace = "com.bose.aienglishcoach"
@@ -36,6 +40,7 @@ android {
 
         buildConfigField("String", "OPENAI_API_KEY", "\"$openAiApiKey\"")
         buildConfigField("String", "OPENAI_MODEL", "\"$openAiModel\"")
+        buildConfigField("String", "OPENAI_BASE_URL", "\"$openAiBaseUrl\"")
     }
 
     buildTypes {

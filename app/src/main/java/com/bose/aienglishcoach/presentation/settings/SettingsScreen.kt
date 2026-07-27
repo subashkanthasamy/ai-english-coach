@@ -52,6 +52,7 @@ import com.bose.aienglishcoach.domain.model.UserProfile
 import com.bose.aienglishcoach.domain.repository.ProfileRepository
 import com.bose.aienglishcoach.domain.repository.UsageRepository
 import com.bose.aienglishcoach.domain.service.EnglishCoachService
+import com.bose.aienglishcoach.di.OpenAiModelName
 import com.bose.aienglishcoach.domain.usecase.ClearPracticeDataUseCase
 import com.bose.aienglishcoach.presentation.components.SectionTitle
 import com.bose.aienglishcoach.speech.TextToSpeechManager
@@ -69,6 +70,7 @@ data class SettingsUiState(
     val usage: TokenUsageTotals = TokenUsageTotals.EMPTY,
     val speechRate: Float = 1.0f,
     val isCoachLive: Boolean = false,
+    val coachModelName: String = "",
     val dataCleared: Boolean = false
 )
 
@@ -78,7 +80,8 @@ class SettingsViewModel @Inject constructor(
     private val clearPracticeData: ClearPracticeDataUseCase,
     private val textToSpeech: TextToSpeechManager,
     usageRepository: UsageRepository,
-    service: EnglishCoachService
+    service: EnglishCoachService,
+    @OpenAiModelName private val modelName: String
 ) : ViewModel() {
 
     private val speechRate = MutableStateFlow(1.0f)
@@ -96,6 +99,7 @@ class SettingsViewModel @Inject constructor(
             usage = usage,
             speechRate = rate,
             isCoachLive = isLive,
+            coachModelName = modelName,
             dataCleared = dataCleared
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState(isCoachLive = isLive))
@@ -255,7 +259,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
-                            text = if (state.isCoachLive) "OpenAI coach" else "Offline practice coach",
+                            text = if (state.isCoachLive) {
+                                "AI coach · ${state.coachModelName}"
+                            } else {
+                                "Offline practice coach"
+                            },
                             style = MaterialTheme.typography.titleMedium
                         )
                         Spacer(Modifier.height(6.dp))

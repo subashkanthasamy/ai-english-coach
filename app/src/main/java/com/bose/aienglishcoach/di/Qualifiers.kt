@@ -12,4 +12,8 @@ annotation class OpenAiModelName
 
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
+annotation class OpenAiBaseUrl
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
 annotation class ApplicationScope
